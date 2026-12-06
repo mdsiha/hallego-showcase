@@ -25,7 +25,7 @@ flowchart LR
   A --> P[(PostgreSQL + PostGIS)]
   A --> R[(Redis)]
   R --> Q[BullMQ workers]
-  Q --> AI[Vision LLM<br/>moderation and trust score]
+  Q --> AI[Vision LLM<br/>moderation by flags]
   A -->|publish| H[Mercure hub<br/>SSE]
   H -->|real-time messages| M
 ```
@@ -36,10 +36,10 @@ Measured on the code base on 2026-12-06.
 
 | Part                   | Figure                                             |
 | ---------------------- | -------------------------------------------------- |
-| API                    | 30 modules, 200 endpoints, 125 database migrations |
+| API                    | 30 modules, 200 endpoints, 126 database migrations |
 | Mobile app             | 60 screens, 45 BLoCs (Flutter)                     |
-| Automated tests        | 1,435 API, 1,186 Flutter, 34 website, all passing  |
-| Architecture decisions | 27 ADRs, 5 published here                          |
+| Automated tests        | 1,472 API, 1,186 Flutter, 34 website, all passing  |
+| Architecture decisions | 28 ADRs, 5 published here                          |
 
 ## Stack
 
@@ -60,7 +60,7 @@ The interface is in Turkish.
 
 ## Things worth a look
 
-**AI-assisted moderation.** Every new ad goes through an asynchronous pipeline. A vision model analyses the photos and produces a trust score, and the result routes the ad to publication or to a human moderator. The pipeline has an automatic kill switch when the model fails, versioned prompts, a benchmark corpus to compare prompt versions, and an admin console that tracks cost, latency and quality.
+**AI-assisted moderation.** Every new ad goes through an asynchronous pipeline. A vision model analyses the photos and reports specific problems as flags: no flag publishes the ad, a serious flag sends it back to its author, a light flag sends it to a human moderator, and any model failure ends in human review. The pipeline has an automatic kill switch when the model fails, versioned prompts, a benchmark corpus to compare prompt versions, and an admin console that tracks cost, latency and quality.
 
 **Real-time messaging.** Chat uses Mercure (SSE) rather than WebSockets, with token-scoped private topics. See [ADR-0002](./docs/adr/0002-mercure-sse-over-websockets.md). The adapter I wrote for AdonisJS is published on npm.
 

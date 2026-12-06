@@ -25,10 +25,10 @@ Mesurés sur le code le 6 décembre 2026.
 
 | Élément                  | Chiffre                                                      |
 | ------------------------ | ------------------------------------------------------------ |
-| API                      | 30 modules, 200 endpoints, 125 migrations de base de données |
+| API                      | 30 modules, 200 endpoints, 126 migrations de base de données |
 | Application mobile       | 60 écrans, 45 BLoC (Flutter)                                 |
-| Tests automatisés        | 1 435 API, 1 186 Flutter, 34 site web, tous réussis          |
-| Décisions d'architecture | 27 ADR, 5 publiés ici                                        |
+| Tests automatisés        | 1 472 API, 1 186 Flutter, 34 site web, tous réussis          |
+| Décisions d'architecture | 28 ADR, 5 publiés ici                                        |
 
 ## Technologies
 
@@ -49,7 +49,7 @@ L'interface est en turc.
 
 ## Points à regarder
 
-**Modération assistée par IA.** Chaque nouvelle annonce passe par un pipeline asynchrone. Un modèle de vision analyse les photos et produit un score de confiance, qui oriente l'annonce vers la publication ou vers un modérateur humain. Le pipeline a un arrêt automatique en cas de panne du modèle, des prompts versionnés, un corpus de référence pour comparer les versions et une console d'administration qui suit les coûts, la latence et la qualité.
+**Modération assistée par IA.** Chaque nouvelle annonce passe par un pipeline asynchrone. Un modèle de vision analyse les photos et signale des problèmes précis sous forme de drapeaux : sans drapeau l'annonce est publiée, un drapeau grave la renvoie à son auteur, un drapeau léger la confie à un modérateur humain, et toute défaillance du modèle aboutit à une revue humaine. Le pipeline a un arrêt automatique en cas de panne du modèle, des prompts versionnés, un corpus de référence pour comparer les versions et une console d'administration qui suit les coûts, la latence et la qualité.
 
 **Messagerie temps réel.** Le chat utilise Mercure (SSE) plutôt que des WebSockets, avec des sujets privés protégés par jeton. Voir l'[ADR-0002](./docs/adr/0002-mercure-sse-over-websockets.md).
 
