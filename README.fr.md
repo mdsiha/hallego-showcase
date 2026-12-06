@@ -36,7 +36,7 @@ Mesurés sur le code le 2 novembre 2026.
 - **Mobile** : Flutter, BLoC
 - **Web** : Next.js 16, React 19, Tailwind CSS, dans un monorepo pnpm (site public et panneau d'administration)
 - **Temps réel** : Mercure en Server-Sent Events
-- **IA** : Anthropic Claude derrière une couche d'abstraction (OpenAI et Gemini supportés)
+- **IA** : Anthropic Claude derrière une couche d'abstraction (OpenAI supporté)
 - **Infrastructure** : Docker, Coolify sur Hetzner, GitHub Actions, Cloudflare
 
 ## L'application

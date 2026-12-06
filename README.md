@@ -47,7 +47,7 @@ Measured on the code base on 2026-11-02.
 - **Mobile**: Flutter, BLoC
 - **Web**: Next.js 16, React 19, Tailwind CSS, in a pnpm monorepo (public site and admin panel)
 - **Real time**: Mercure over Server-Sent Events
-- **AI**: Anthropic Claude behind a provider abstraction (OpenAI and Gemini are supported)
+- **AI**: Anthropic Claude behind a provider abstraction (OpenAI is supported)
 - **Infrastructure**: Docker, Coolify on Hetzner, GitHub Actions, Cloudflare
 
 ## The app
