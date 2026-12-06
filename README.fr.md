@@ -21,13 +21,13 @@ Voir le schéma dans [README.md](./README.md#system-overview) (en anglais, les n
 
 ## En chiffres
 
-Mesurés sur le code le 2 novembre 2026.
+Mesurés sur le code le 6 décembre 2026.
 
 | Élément                  | Chiffre                                                      |
 | ------------------------ | ------------------------------------------------------------ |
-| API                      | 30 modules, 199 endpoints, 125 migrations de base de données |
+| API                      | 30 modules, 200 endpoints, 125 migrations de base de données |
 | Application mobile       | 60 écrans, 45 BLoC (Flutter)                                 |
-| Tests automatisés        | 1 428 API, 1 186 Flutter, 34 site web, tous réussis          |
+| Tests automatisés        | 1 435 API, 1 186 Flutter, 34 site web, tous réussis          |
 | Décisions d'architecture | 27 ADR, 5 publiés ici                                        |
 
 ## Technologies

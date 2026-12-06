@@ -32,13 +32,13 @@ flowchart LR
 
 ## By the numbers
 
-Measured on the code base on 2026-11-02.
+Measured on the code base on 2026-12-06.
 
 | Part                   | Figure                                             |
 | ---------------------- | -------------------------------------------------- |
-| API                    | 30 modules, 199 endpoints, 125 database migrations |
+| API                    | 30 modules, 200 endpoints, 125 database migrations |
 | Mobile app             | 60 screens, 45 BLoCs (Flutter)                     |
-| Automated tests        | 1,428 API, 1,186 Flutter, 34 website, all passing  |
+| Automated tests        | 1,435 API, 1,186 Flutter, 34 website, all passing  |
 | Architecture decisions | 27 ADRs, 5 published here                          |
 
 ## Stack
